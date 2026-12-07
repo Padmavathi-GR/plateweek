@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body { @apply bg-mist text-ink antialiased; }
+.btn { @apply rounded-lg px-4 py-2 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-leaf disabled:opacity-50; }
+.btn-primary { @apply btn bg-leaf text-white hover:bg-emerald-800; }
+.btn-ghost { @apply btn border border-ink/20 hover:bg-white; }
+.input { @apply w-full rounded-lg border border-ink/20 bg-white px-3 py-2 text-sm focus:border-leaf focus:outline-none; }
