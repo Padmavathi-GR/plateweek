@@ -5,7 +5,7 @@ import { useMealPlan } from "@/context/MealPlanContext";
 const SUGGESTIONS = ["Is my week high in protein?", "What can I eat for a light dinner?", "Make my plan healthier"];
 
 export default function ChatBot() {
-  const { plan, prefs } = useMealPlan();
+  const { plan, prefs, addMany, removeMeal, clearPlan } = useMealPlan();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState([{ role: "model", text: "Hi! I'm your nutritionist. Ask me about your meal plan." }]);
@@ -27,6 +27,21 @@ export default function ChatBot() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
+
+      if (data.clear) {
+        clearPlan();
+      } else {
+        if (data.removals?.length) {
+          data.removals.forEach((r) => {
+            const existing = plan.find((m) => m.day === r.day && m.slot === r.slot);
+            if (existing) removeMeal(existing.id);
+          });
+        }
+        if (data.updates?.length) {
+          addMany(data.updates);
+        }
+      }
+
       setMessages([...next, { role: "model", text: data.reply }]);
     } catch (e) { setError(e.message || "Chat failed. Try again."); }
     finally { setLoading(false); }
